@@ -226,13 +226,13 @@ graph TD
     GRPCServer --> Connector[Go Connector e.g., MythicBridge]
     Connector --> C2Framework[C2 Framework]
     C2Framework --> Implant[Implant on Target]
-    Implant --> C2Framework: Command Output
-    C2Framework --> Connector: C2 Output
-    Connector --> GRPCServer: SaveTaskOutput / SaveImplant
+    Implant --> C2Framework
+    C2Framework --> Connector
+    Connector --> GRPCServer
     GRPCServer --> OutputParser[Output Parser Python]
     OutputParser --> Database[Databases]
-    Database --> API: Data for UI
-    API --> User: Status Updates
+    Database --> API
+    API --> User
 ```
 Sources: [harbinger/src/harbinger/database/router.py:29-41](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py#L29-L41), [harbinger/src/harbinger/worker/activities.py:36](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py#L36), [harbinger/src/harbinger/connectors/base.py:53-54](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/connectors/base.py#L53-L54), [go/cmd/mythic_go/main.go:120-197](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/main.go#L120-L197), [harbinger/src/harbinger/worker/output.py:46-47](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/output.py#L46-L47)
 
