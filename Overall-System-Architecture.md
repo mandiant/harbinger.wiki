@@ -220,16 +220,16 @@ The execution of jobs and playbooks involves coordination between the API, Tempo
 ```mermaid
 graph TD
     User[User Interface] --> API[Harbinger API]
-    API --> TemporalWorkflow[Temporal Workflow (e.g., RunPlaybook)]
-    TemporalWorkflow --> TemporalActivity[Temporal Activity (e.g., RunC2Job)]
+    API --> TemporalWorkflow[Temporal Workflow e.g., RunPlaybook]
+    TemporalWorkflow --> TemporalActivity[Temporal Activity e.g., RunC2Job]
     TemporalActivity --> GRPCServer[Harbinger gRPC Server]
-    GRPCServer --> Connector[Go Connector (e.g., MythicBridge)]
+    GRPCServer --> Connector[Go Connector e.g., MythicBridge]
     Connector --> C2Framework[C2 Framework]
     C2Framework --> Implant[Implant on Target]
     Implant --> C2Framework: Command Output
     C2Framework --> Connector: C2 Output
     Connector --> GRPCServer: SaveTaskOutput / SaveImplant
-    GRPCServer --> OutputParser[Output Parser (Python)]
+    GRPCServer --> OutputParser[Output Parser Python]
     OutputParser --> Database[Databases]
     Database --> API: Data for UI
     API --> User: Status Updates

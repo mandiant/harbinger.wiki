@@ -100,7 +100,7 @@ A high-level view of how AI activities fit into the worker architecture:
 ```mermaid
 graph TD
     A[Temporal Workflow] --> B(Call AI Activity);
-    B --> C{AI Activity (e.g., create_summaries)};
+    B --> C{AI Activity e.g., create_summaries};
     C --> D[Load AI Prompts/Tools];
     D --> E[Interact with AI Model];
     E --> F[Process AI Output];
