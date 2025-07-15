@@ -8,12 +8,12 @@ Related topics: [Playbooks and Task Management](Playbooks-and-Task-Management), 
 <details>
 <summary>Relevant source files</summary>
 
-- [harbinger/src/harbinger/job_templates/router.py](harbinger/src/harbinger/job_templates/router.py)
-- [harbinger/src/harbinger/job_templates/schemas.py](harbinger/src/harbinger/job_templates/schemas.py)
-- [harbinger/src/harbinger/worker/output.py](harbinger/src/harbinger/worker/output.py)
-- [harbinger/src/harbinger/worker/files/parsers.py](harbinger/src/harbinger/worker/files/parsers.py)
-- [harbinger/src/harbinger/job_templates/c2/base.py](harbinger/src/harbinger/job_templates/c2/base.py)
-- [harbinger/src/harbinger/job_templates/proxy/base.py](harbinger/src/harbinger/job_templates/proxy/base.py)
+- [harbinger/src/harbinger/job_templates/router.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/router.py)
+- [harbinger/src/harbinger/job_templates/schemas.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/schemas.py)
+- [harbinger/src/harbinger/worker/output.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/output.py)
+- [harbinger/src/harbinger/worker/files/parsers.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/files/parsers.py)
+- [harbinger/src/harbinger/job_templates/c2/base.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/c2/base.py)
+- [harbinger/src/harbinger/job_templates/proxy/base.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/proxy/base.py)
 </details>
 
 # Extending Harbinger: Playbook and Output Templating
@@ -36,7 +36,7 @@ class Arguments(BaseModel):
     path: str = ""
     # ... other arguments
 ```
-Sources: [harbinger/src/harbinger/job_templates/schemas.py:27-56]()
+Sources: [harbinger/src/harbinger/job_templates/schemas.py:27-56](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/schemas.py#L27-L56)
 
 When creating a new job template, you will typically define a new schema that inherits from `BaseModel` and includes the specific arguments required for that job.
 
@@ -54,7 +54,7 @@ class C2Job(BaseModel):
     arguments: Arguments | None = None
     command: str
 ```
-Sources: [harbinger/src/harbinger/job_templates/c2/base.py:11-17]()
+Sources: [harbinger/src/harbinger/job_templates/c2/base.py:11-17](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/c2/base.py#L11-L17)
 
 To create a new C2 job template, you would create a new class that inherits from `C2Job` and defines the specific `name`, `description`, and `command`.
 
@@ -74,7 +74,7 @@ C2_JOB_BASE_MAP = {
     # ... other registered jobs
 }
 ```
-Sources: [harbinger/src/harbinger/job_templates/c2/base.py:19-45]()
+Sources: [harbinger/src/harbinger/job_templates/c2/base.py:19-45](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/c2/base.py#L19-L45)
 
 To add a new job, you would add an entry to this dictionary with the job's name as the key and an instance of your new job class as the value.
 
@@ -99,7 +99,7 @@ async def job_templates(
     if c2_type == schemas.C2Type.proxy:
         return dict(templates=[key for key in PROXY_JOB_BASE_MAP.keys()])
 ```
-Sources: [harbinger/src/harbinger/job_templates/router.py:65-72]()
+Sources: [harbinger/src/harbinger/job_templates/router.py:65-72](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/router.py#L65-L72)
 
 Once a new template is registered in the appropriate map, it will automatically be available through this endpoint.
 
@@ -125,7 +125,7 @@ class OutputParser(abc.ABC):
     async def parse(self, text: str, **kwargs) -> None:
         raise NotImplementedError
 ```
-Sources: [harbinger/src/harbinger/worker/output.py:41-55]()
+Sources: [harbinger/src/harbinger/worker/output.py:41-55](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/output.py#L41-L55)
 
 To create a new output parser:
 1.  Create a new class that inherits from `OutputParser`.
@@ -150,7 +150,7 @@ class BaseFileParser(ABC):
     ) -> list[schemas.File]:
         return []
 ```
-Sources: [harbinger/src/harbinger/worker/files/parsers.py:27-38]()
+Sources: [harbinger/src/harbinger/worker/files/parsers.py:27-38](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/files/parsers.py#L27-L38)
 
 To create a new file parser:
 1.  Create a new class that inherits from `BaseFileParser`.

@@ -8,14 +8,14 @@ Related topics: [Overall System Architecture](Overall-System-Architecture)
 <details>
 <summary>Relevant source files</summary>
 
-- [ansible/roles/harbinger/tasks/main.yaml](ansible/roles/harbinger/tasks/main.yaml)
-- [ansible/complete.harbinger.yaml](ansible/complete.harbinger.yaml)
-- [Taskfile.yml](Taskfile.yml)
-- [harbinger/src/harbinger/database/router.py](harbinger/src/harbinger/database/router.py)
-- [harbinger/src/harbinger/worker/activities.py](harbinger/src/harbinger/worker/activities.py)
-- [harbinger/src/harbinger/proto/v1/messages_pb2.py](harbinger/src/harbinger/proto/v1/messages_pb2.py)
-- [harbinger/src/harbinger/worker/files/utils.py](harbinger/src/harbinger/worker/files/utils.py)
-- [harbinger/src/harbinger/database/schemas.py](harbinger/src/harbinger/database/schemas.py)
+- [ansible/roles/harbinger/tasks/main.yaml](https://github.com/mandiant/harbinger/blob/main/ansible/roles/harbinger/tasks/main.yaml)
+- [ansible/complete.harbinger.yaml](https://github.com/mandiant/harbinger/blob/main/ansible/complete.harbinger.yaml)
+- [Taskfile.yml](https://github.com/mandiant/harbinger/blob/main/Taskfile.yml)
+- [harbinger/src/harbinger/database/router.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py)
+- [harbinger/src/harbinger/worker/activities.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py)
+- [harbinger/src/harbinger/proto/v1/messages_pb2.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/proto/v1/messages_pb2.py)
+- [harbinger/src/harbinger/worker/files/utils.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/files/utils.py)
+- [harbinger/src/harbinger/database/schemas.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/schemas.py)
 </details>
 
 # Deployment and Configuration
@@ -29,7 +29,7 @@ Harbinger's deployment is primarily managed through Ansible playbooks, which aut
 ### Ansible-Driven Deployment
 
 The `ansible/complete.harbinger.yaml` playbook orchestrates the entire deployment by including the `harbinger` role. This role handles the creation of necessary directories, installation of Python `pip3` and Docker, uploading configuration templates, synchronizing source repositories, building Docker images, starting services, and creating initial users.
-Sources: [ansible/complete.harbinger.yaml:1-36](), [ansible/roles/harbinger/tasks/main.yaml:1-96]()
+Sources: [ansible/complete.harbinger.yaml:1-36](https://github.com/mandiant/harbinger/blob/main/ansible/complete.harbinger.yaml#L1-L36), [ansible/roles/harbinger/tasks/main.yaml:1-96](https://github.com/mandiant/harbinger/blob/main/ansible/roles/harbinger/tasks/main.yaml#L1-L96)
 
 A high-level overview of the Ansible deployment flow:
 
@@ -51,7 +51,7 @@ graph TD
     M --> N[Process Harbinger Files];
     N --> O[End Deployment];
 ```
-Sources: [ansible/complete.harbinger.yaml:38-66](), [ansible/roles/harbinger/tasks/main.yaml:1-96]()
+Sources: [ansible/complete.harbinger.yaml:38-66](https://github.com/mandiant/harbinger/blob/main/ansible/complete.harbinger.yaml#L38-L66), [ansible/roles/harbinger/tasks/main.yaml:1-96](https://github.com/mandiant/harbinger/blob/main/ansible/roles/harbinger/tasks/main.yaml#L1-L96)
 
 ### Configuration File Uploads
 
@@ -67,7 +67,7 @@ Ansible templates are used to generate various configuration files and environme
 | `server.env`       | Main server environment variables               | `server.env.j2`      | `{{ installation_path }}/deploy/server.env`       |
 | `docker-compose.yml` | Docker Compose orchestration file               | `docker-compose.yml.j2` | `{{ installation_path }}/docker-compose.yml`      |
 | `deploy.yaml`      | Temporal dynamic configuration                  | `deploy.yaml`        | `{{ installation_path }}/deploy/dynamicconfig/deploy.yaml` |
-Sources: [ansible/roles/harbinger/tasks/main.yaml:3-37]()
+Sources: [ansible/roles/harbinger/tasks/main.yaml:3-37](https://github.com/mandiant/harbinger/blob/main/ansible/roles/harbinger/tasks/main.yaml#L3-L37)
 
 Example of configuration template upload:
 ```yaml
@@ -77,7 +77,7 @@ Example of configuration template upload:
     src: postgres.env.j2
     dest: "{{ installation_path }}/deploy/postgres.env"
 ```
-Sources: [ansible/roles/harbinger/tasks/main.yaml:3-5]()
+Sources: [ansible/roles/harbinger/tasks/main.yaml:3-5](https://github.com/mandiant/harbinger/blob/main/ansible/roles/harbinger/tasks/main.yaml#L3-L5)
 
 ### Docker Image Builds
 
@@ -88,7 +88,7 @@ The Ansible role builds three primary Docker images: `harbinger_proxy`, `harbing
 | `harbinger_proxy`  | `Dockerfile.proxy`| `/opt/harbinger_build/harbinger/`    |
 | `harbinger`        | `Dockerfile`      | `/opt/harbinger_build/harbinger/`    |
 | `harbinger_mythic` | `Dockerfile.mythic`| `/opt/harbinger_build/go/`           |
-Sources: [ansible/roles/harbinger/tasks/main.yaml:45-66]()
+Sources: [ansible/roles/harbinger/tasks/main.yaml:45-66](https://github.com/mandiant/harbinger/blob/main/ansible/roles/harbinger/tasks/main.yaml#L45-L66)
 
 Example of Docker image build task:
 ```yaml
@@ -103,12 +103,12 @@ Example of Docker image build task:
       path: /opt/harbinger_build/harbinger/
       args: "{{ harbinger_docker_build_args }}"
 ```
-Sources: [ansible/roles/harbinger/tasks/main.yaml:56-63]()
+Sources: [ansible/roles/harbinger/tasks/main.yaml:56-63](https://github.com/mandiant/harbinger/blob/main/ansible/roles/harbinger/tasks/main.yaml#L56-L63)
 
 ### Service Orchestration and User Creation
 
 After building the images, `docker-compose_v2` starts the Harbinger services using the generated `docker-compose.yml` file. Following service startup, initial users are created using the `harbinger_create_user` command executed within the `harbinger-web-1` container.
-Sources: [ansible/roles/harbinger/tasks/main.yaml:68-80]()
+Sources: [ansible/roles/harbinger/tasks/main.yaml:68-80](https://github.com/mandiant/harbinger/blob/main/ansible/roles/harbinger/tasks/main.yaml#L68-L80)
 
 ```yaml
 # ansible/roles/harbinger/tasks/main.yaml
@@ -129,7 +129,7 @@ Sources: [ansible/roles/harbinger/tasks/main.yaml:68-80]()
     - "{{ harbinger_password }}"
   loop: "{{ harbinger_users }}"
 ```
-Sources: [ansible/roles/harbinger/tasks/main.yaml:68-80]()
+Sources: [ansible/roles/harbinger/tasks/main.yaml:68-80](https://github.com/mandiant/harbinger/blob/main/ansible/roles/harbinger/tasks/main.yaml#L68-L80)
 
 ## Core Components and Services
 
@@ -138,7 +138,7 @@ The Harbinger system is composed of several interconnected services that handle 
 ### Web Application (Uvicorn)
 
 The primary web application and API server is run using Uvicorn. This component serves the FastAPI application, providing API endpoints for managing playbooks, job templates, and database entities.
-Sources: [Taskfile.yml:16-21](), [harbinger/src/harbinger/job_templates/router.py:22-68](), [harbinger/src/harbinger/database/router.py:53-61]()
+Sources: [Taskfile.yml:16-21](https://github.com/mandiant/harbinger/blob/main/Taskfile.yml#L16-L21), [harbinger/src/harbinger/job_templates/router.py:22-68](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/router.py#L22-L68), [harbinger/src/harbinger/database/router.py:53-61](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py#L53-L61)
 
 The `Taskfile.yml` defines commands to run the Uvicorn server:
 ```yaml
@@ -159,22 +159,22 @@ The `Taskfile.yml` defines commands to run the Uvicorn server:
     cmds:
       - uvicorn harbinger.config.app:app --host 0.0.0.0 --reload
 ```
-Sources: [Taskfile.yml:16-29]()
+Sources: [Taskfile.yml:16-29](https://github.com/mandiant/harbinger/blob/main/Taskfile.yml#L16-L29)
 
 Key API endpoints exposed by the web application include:
 
 | Endpoint Path          | Description                                     | Tags                 | Response Model                     | Source File                               |
 | :--------------------- | :---------------------------------------------- | :------------------- | :--------------------------------- | :---------------------------------------- |
-| `/playbooks/`          | Retrieves paged list of playbook templates      | `proxy_jobs`, `crud` | `Page[schemas.PlaybookTemplateView]` | [harbinger/src/harbinger/job_templates/router.py:22-29]() |
-| `/playbooks/filters`   | Retrieves filters for playbook templates        | `proxy_jobs`, `crud` | `list[schemas.Filter]`             | [harbinger/src/harbinger/job_templates/router.py:31-38]() |
-| `/{c2_type}/`          | Retrieves job templates based on C2 type        | `proxy_jobs`, `crud` | `TemplateList`                     | [harbinger/src/harbinger/job_templates/router.py:41-50]() |
-| `/domains/`            | Retrieves paged list of domains                 | `crud`, `domains`    | `Page[schemas.Domain]`             | [harbinger/src/harbinger/database/router.py:53-61]() |
-Sources: [harbinger/src/harbinger/job_templates/router.py:22-50](), [harbinger/src/harbinger/database/router.py:53-61]()
+| `/playbooks/`          | Retrieves paged list of playbook templates      | `proxy_jobs`, `crud` | `Page[schemas.PlaybookTemplateView]` | [harbinger/src/harbinger/job_templates/router.py:22-29](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/router.py#L22-L29) |
+| `/playbooks/filters`   | Retrieves filters for playbook templates        | `proxy_jobs`, `crud` | `list[schemas.Filter]`             | [harbinger/src/harbinger/job_templates/router.py:31-38](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/router.py#L31-L38) |
+| `/{c2_type}/`          | Retrieves job templates based on C2 type        | `proxy_jobs`, `crud` | `TemplateList`                     | [harbinger/src/harbinger/job_templates/router.py:41-50](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/router.py#L41-L50) |
+| `/domains/`            | Retrieves paged list of domains                 | `crud`, `domains`    | `Page[schemas.Domain]`             | [harbinger/src/harbinger/database/router.py:53-61](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py#L53-L61) |
+Sources: [harbinger/src/harbinger/job_templates/router.py:22-50](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/router.py#L22-L50), [harbinger/src/harbinger/database/router.py:53-61](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py#L53-L61)
 
 ### Worker Service
 
 The worker service, typically run via `harbinger_worker` or `harbinger_docker_worker`, executes long-running tasks and workflows, often interacting with the database and file storage. These tasks are defined as Temporal activities.
-Sources: [Taskfile.yml:31-39](), [harbinger/src/harbinger/worker/activities.py:44-121]()
+Sources: [Taskfile.yml:31-39](https://github.com/mandiant/harbinger/blob/main/Taskfile.yml#L31-L39), [harbinger/src/harbinger/worker/activities.py:44-121](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py#L44-L121)
 
 Key activities performed by the worker include:
 
@@ -184,10 +184,10 @@ Key activities performed by the worker include:
 *   `process_harbinger_yaml`: Parses and processes Harbinger YAML configurations, creating or updating C2 server types, C2 implants, and playbook templates.
 *   `parse_ccache`: Parses Kerberos credential cache files.
 *   File operations: `upload_file` and `download_file`.
-Sources: [harbinger/src/harbinger/worker/activities.py:44-121](), [harbinger/src/harbinger/worker/files/utils.py:65-71](), [harbinger/src/harbinger/worker/output.py:75-76]()
+Sources: [harbinger/src/harbinger/worker/activities.py:44-121](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py#L44-L121), [harbinger/src/harbinger/worker/files/utils.py:65-71](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/files/utils.py#L65-L71), [harbinger/src/harbinger/worker/output.py:75-76](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/output.py#L75-L76)
 
 The `OutputParser` abstract base class defines the interface for parsing various outputs, including a `match` method to determine if a parser is applicable and a `parse` method to process the output.
-Sources: [harbinger/src/harbinger/worker/output.py:46-64]()
+Sources: [harbinger/src/harbinger/worker/output.py:46-64](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/output.py#L46-L64)
 
 ```mermaid
 classDiagram
@@ -200,12 +200,12 @@ classDiagram
         +process_file(file_id: str) void
     }
 ```
-Sources: [harbinger/src/harbinger/worker/output.py:46-64]()
+Sources: [harbinger/src/harbinger/worker/output.py:46-64](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/output.py#L46-L64)
 
 ### gRPC Service
 
 The `harbinger_grpc` service handles inter-service communication, particularly between Python components and Go-based C2 framework integrations (like Apollo). This communication relies on Protocol Buffers for defining messages and services.
-Sources: [Taskfile.yml:41-43](), [harbinger/src/harbinger/proto/v1/messages_pb2.py:1-351](), [go/proto/v1/messages.pb.go:1-316]()
+Sources: [Taskfile.yml:41-43](https://github.com/mandiant/harbinger/blob/main/Taskfile.yml#L41-L43), [harbinger/src/harbinger/proto/v1/messages_pb2.py:1-351](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/proto/v1/messages_pb2.py#L1-L351), [go/proto/v1/messages.pb.go:1-316](https://github.com/mandiant/harbinger/blob/main/go/proto/v1/messages.pb.go#L1-L316)
 
 The `Taskfile.yml` includes commands for generating protobuf code for both Python and Go:
 ```yaml
@@ -216,7 +216,7 @@ The `Taskfile.yml` includes commands for generating protobuf code for both Pytho
       - sed -i 's/^from v1 import/from . import/' harbinger/src/harbinger/proto/v1/*_grpc.py
       - protoc --proto_path=proto --go_out=go/proto --go_opt=paths=source_relative --go-grpc_out=go/proto --go-grpc_opt=paths=source_relative proto/v1/messages.proto
 ```
-Sources: [Taskfile.yml:45-49]()
+Sources: [Taskfile.yml:45-49](https://github.com/mandiant/harbinger/blob/main/Taskfile.yml#L45-L49)
 
 Key messages defined in `v1/messages.proto` and used for gRPC communication include:
 
@@ -225,4 +225,4 @@ Key messages defined in `v1/messages.proto` and used for gRPC communication incl
 *   `FileRequest`: For saving file metadata.
 *   `C2TaskStatusRequest`: For updating C2 task status.
 *   `TaskOutputRequest`: For saving task output, including processes and file lists.
-Sources: [harbinger/src/harbinger/proto/v1/messages_pb2.py:77-83](), [harbinger/src/harbinger/proto/v1/messages_pb2.py:1982-2266]()
+Sources: [harbinger/src/harbinger/proto/v1/messages_pb2.py:77-83](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/proto/v1/messages_pb2.py#L77-L83), [harbinger/src/harbinger/proto/v1/messages_pb2.py:1982-2266](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/proto/v1/messages_pb2.py#L1982-L2266)

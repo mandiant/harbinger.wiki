@@ -8,20 +8,20 @@ Related topics: [Overall System Architecture](Overall-System-Architecture), [Dep
 <details>
 <summary>Relevant source files</summary>
 
-- [harbinger/src/harbinger/config/app.py](harbinger/src/harbinger/config/app.py)
-- [harbinger/src/harbinger/rpc/server.py](harbinger/src/harbinger/rpc/server.py)
-- [go/proto/v1/messages.pb.go](go/proto/v1/messages.pb.go)
-- [harbinger/src/harbinger/proto/v1/messages_pb2.py](harbinger/src/harbinger/proto/v1/messages_pb2.py)
-- [harbinger/src/harbinger/connectors/base.py](harbinger/src/harbinger/connectors/base.py)
-- [Taskfile.yml](Taskfile.yml)
-- [harbinger/src/harbinger/database/router.py](harbinger/src/harbinger/database/router.py)
-- [harbinger/src/harbinger/worker/activities.py](harbinger/src/harbinger/worker/activities.py)
-- [harbinger/src/harbinger/job_templates/schemas.py](harbinger/src/harbinger/job_templates/schemas.py)
-- [harbinger/interface/src/models.ts](harbinger/interface/src/models.ts)
-- [go/pkg/base_worker/structs.go](go/pkg/base_worker/structs.go)
-- [harbinger/src/harbinger/worker/output.py](harbinger/src/harbinger/worker/output.py)
-- [harbinger/src/harbinger/worker/files/parsers.py](harbinger/src/harbinger/worker/files/parsers.py)
-- [go/cmd/mythic_go/apollo.go](go/cmd/mythic_go/apollo.go)
+- [harbinger/src/harbinger/config/app.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/config/app.py)
+- [harbinger/src/harbinger/rpc/server.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/rpc/server.py)
+- [go/proto/v1/messages.pb.go](https://github.com/mandiant/harbinger/blob/main/go/proto/v1/messages.pb.go)
+- [harbinger/src/harbinger/proto/v1/messages_pb2.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/proto/v1/messages_pb2.py)
+- [harbinger/src/harbinger/connectors/base.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/connectors/base.py)
+- [Taskfile.yml](https://github.com/mandiant/harbinger/blob/main/Taskfile.yml)
+- [harbinger/src/harbinger/database/router.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py)
+- [harbinger/src/harbinger/worker/activities.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py)
+- [harbinger/src/harbinger/job_templates/schemas.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/schemas.py)
+- [harbinger/interface/src/models.ts](https://github.com/mandiant/harbinger/blob/main/harbinger/interface/src/models.ts)
+- [go/pkg/base_worker/structs.go](https://github.com/mandiant/harbinger/blob/main/go/pkg/base_worker/structs.go)
+- [harbinger/src/harbinger/worker/output.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/output.py)
+- [harbinger/src/harbinger/worker/files/parsers.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/files/parsers.py)
+- [go/cmd/mythic_go/apollo.go](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/apollo.go)
 </details>
 
 # Introduction to Harbinger
@@ -49,12 +49,12 @@ graph TD
     gRPC_Server -->|Queue Data| Temporal_Worker
     gRPC_Server -->|File Upload| S3_Compatible
 ```
-Sources: [harbinger/src/harbinger/config/app.py:33-59](), [harbinger/src/harbinger/rpc/server.py:44-53](), [Taskfile.yml:18-36](), [harbinger/src/harbinger/connectors/base.py:40-42]()
+Sources: [harbinger/src/harbinger/config/app.py:33-59](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/config/app.py#L33-L59), [harbinger/src/harbinger/rpc/server.py:44-53](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/rpc/server.py#L44-L53), [Taskfile.yml:18-36](https://github.com/mandiant/harbinger/blob/main/Taskfile.yml#L18-L36), [harbinger/src/harbinger/connectors/base.py:40-42](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/connectors/base.py#L40-L42)
 
 ### FastAPI Backend
 
 The FastAPI application serves as the main entry point for user interaction and API access. It handles user authentication, serves the web interface, and exposes various CRUD (Create, Read, Update, Delete) endpoints for managing operational data such as domains, hosts, and files. It also acts as a client to the Temporal system, initiating workflows for complex operations. The application uses middleware to manage database sessions per request.
-Sources: [harbinger/src/harbinger/config/app.py:33-59](), [harbinger/src/harbinger/database/router.py:43-46]()
+Sources: [harbinger/src/harbinger/config/app.py:33-59](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/config/app.py#L33-L59), [harbinger/src/harbinger/database/router.py:43-46](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py#L43-L46)
 
 Key routers include:
 *   `/`: Main database CRUD operations.
@@ -62,7 +62,7 @@ Key routers include:
 *   `/templates`: Job template management.
 *   `/auth`, `/users`: User authentication and management.
 *   `/graph`: Graph database interactions.
-Sources: [harbinger/src/harbinger/config/app.py:61-75]()
+Sources: [harbinger/src/harbinger/config/app.py:61-75](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/config/app.py#L61-L75)
 
 ```python
 # harbinger/src/harbinger/config/app.py
@@ -76,12 +76,12 @@ async def db_session_middleware(request: Request, call_next):
         await request.state.db.close()  # type: ignore
     return response
 ```
-Sources: [harbinger/src/harbinger/config/app.py:33-41]()
+Sources: [harbinger/src/harbinger/config/app.py:33-41](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/config/app.py#L33-L41)
 
 ### gRPC Server
 
 The gRPC server acts as the communication hub for C2 implants and agents. It exposes a `Harbinger` service with methods for agents to send various types of operational data, including implant check-ins, proxy details, file metadata, task statuses, and task outputs. The server queues incoming data for processing by Temporal workers.
-Sources: [harbinger/src/harbinger/rpc/server.py:44-53](), [go/proto/v1/messages_grpc.pb.go:34-45]()
+Sources: [harbinger/src/harbinger/rpc/server.py:44-53](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/rpc/server.py#L44-L53), [go/proto/v1/messages_grpc.pb.go:34-45](https://github.com/mandiant/harbinger/blob/main/go/proto/v1/messages_grpc.pb.go#L34-L45)
 
 The `Harbinger` service defines several full method names for client-server communication:
 
@@ -99,7 +99,7 @@ The `Harbinger` service defines several full method names for client-server comm
 | `UploadFile`                | Uploads file data (client streaming).          |
 | `DownloadFile`              | Downloads file data (server streaming).        |
 | `SetC2ServerStatus`         | Sets the status of a C2 server.                |
-Sources: [go/proto/v1/messages_grpc.pb.go:34-45]()
+Sources: [go/proto/v1/messages_grpc.pb.go:34-45](https://github.com/mandiant/harbinger/blob/main/go/proto/v1/messages_grpc.pb.go#L34-L45)
 
 A typical interaction for saving task output involves the C2 agent sending a `TaskOutputRequest` to the gRPC server, which then processes and queues this data for a Temporal worker.
 
@@ -117,12 +117,12 @@ sequenceDiagram
     TemporalWorker->>TemporalWorker: Process TaskOutput from Queue
     TemporalWorker->>PostgreSQL: Save C2OutputCreate
 ```
-Sources: [harbinger/src/harbinger/rpc/server.py:51](), [harbinger/src/harbinger/connectors/base.py:73-74](), [go/proto/v1/messages.pb.go:1982-2266]()
+Sources: [harbinger/src/harbinger/rpc/server.py:51](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/rpc/server.py#L51), [harbinger/src/harbinger/connectors/base.py:73-74](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/connectors/base.py#L73-L74), [go/proto/v1/messages.pb.go:1982-2266](https://github.com/mandiant/harbinger/blob/main/go/proto/v1/messages.pb.go#L1982-L2266)
 
 ### Temporal Workers
 
 Temporal workers are responsible for executing long-running, fault-tolerant workflows and activities. They process data received from the gRPC server, interact with the database, perform file operations (upload/download), and initiate AI-driven analysis. This offloads complex and potentially time-consuming operations from the main API and gRPC servers, ensuring responsiveness and reliability.
-Sources: [harbinger/src/harbinger/worker/activities.py:34-36](), [harbinger/src/harbinger/rpc/server.py:60-61]()
+Sources: [harbinger/src/harbinger/worker/activities.py:34-36](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py#L34-L36), [harbinger/src/harbinger/rpc/server.py:60-61](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/rpc/server.py#L60-L61)
 
 Examples of workflows initiated by the FastAPI backend or processed by workers include:
 *   `RunPlaybook`: Executes a sequence of C2 jobs.
@@ -130,10 +130,10 @@ Examples of workflows initiated by the FastAPI backend or processed by workers i
 *   `ParseFile`: Processes uploaded files, potentially extracting metadata or parsing content.
 *   `CreateTimeline`, `CreateSummaries`, `CreateChecklist`: Generate analytical outputs.
 *   `CreateC2ImplantSuggestion`, `CreateDomainSuggestion`, `CreateFileSuggestion`, `PrivEscSuggestions`: AI-driven suggestions.
-Sources: [harbinger/src/harbinger/database/router.py:30-40]()
+Sources: [harbinger/src/harbinger/database/router.py:30-40](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py#L30-L40)
 
 Activities within these workflows handle specific atomic operations, such as saving implant data, task outputs, or fetching playbook details from the database.
-Sources: [harbinger/src/harbinger/worker/activities.py:53-60](), [harbinger/src/harbinger/worker/activities.py:65-71]()
+Sources: [harbinger/src/harbinger/worker/activities.py:53-60](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py#L53-L60), [harbinger/src/harbinger/worker/activities.py:65-71](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py#L65-L71)
 
 ```python
 # harbinger/src/harbinger/rpc/server.py
@@ -156,7 +156,7 @@ class Harbinger(messages_pb2_grpc.HarbingerServicer):
                 try:
                     await activities.save_implant(c2_implant)
 ```
-Sources: [harbinger/src/harbinger/rpc/server.py:44-64]()
+Sources: [harbinger/src/harbinger/rpc/server.py:44-64](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/rpc/server.py#L44-L64)
 
 ## Data Models and Schemas
 
@@ -183,7 +183,7 @@ message TaskOutputRequest {
   FileList file_list = 11;
 }
 ```
-Sources: [harbinger/src/harbinger/proto/v1/messages_pb2.py:2266](), [go/proto/v1/messages.pb.go:1982-2266]()
+Sources: [harbinger/src/harbinger/proto/v1/messages_pb2.py:2266](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/proto/v1/messages_pb2.py#L2266), [go/proto/v1/messages.pb.go:1982-2266](https://github.com/mandiant/harbinger/blob/main/go/proto/v1/messages.pb.go#L1982-L2266)
 
 The `ShareFile` message defines attributes for files shared or discovered on hosts:
 
@@ -199,7 +199,7 @@ message ShareFile {
   string name = 7;
 }
 ```
-Sources: [harbinger/src/harbinger/proto/v1/messages_pb2.py:1773](), [go/proto/v1/messages.pb.go:1639-1773]()
+Sources: [harbinger/src/harbinger/proto/v1/messages_pb2.py:1773](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/proto/v1/messages_pb2.py#L1773), [go/proto/v1/messages.pb.go:1639-1773](https://github.com/mandiant/harbinger/blob/main/go/proto/v1/messages.pb.go#L1639-L1773)
 
 ### Pydantic Schemas
 
@@ -237,7 +237,7 @@ class Arguments(BaseModel):
     task_id: str = ""
     url: str = ""
 ```
-Sources: [harbinger/src/harbinger/job_templates/schemas.py:27-56]()
+Sources: [harbinger/src/harbinger/job_templates/schemas.py:27-56](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/schemas.py#L27-L56)
 
 This `Arguments` schema maps closely to the `HarbingerArguments` struct used in Go workers:
 
@@ -264,7 +264,7 @@ type HarbingerArguments struct {
 	Hwbp        bool   `json:"hwbp,omitempty"`
 }
 ```
-Sources: [go/pkg/base_worker/structs.go:60-80]()
+Sources: [go/pkg/base_worker/structs.go:60-80](https://github.com/mandiant/harbinger/blob/main/go/pkg/base_worker/structs.go#L60-L80)
 
 The `ShareFile` interface in the frontend TypeScript models also reflects the data structure for file information:
 
@@ -289,7 +289,7 @@ export interface ShareFile {
   extension: string;
 }
 ```
-Sources: [harbinger/interface/src/models.ts:36-53]()
+Sources: [harbinger/interface/src/models.ts:36-53](https://github.com/mandiant/harbinger/blob/main/harbinger/interface/src/models.ts#L36-L53)
 
 ## Job and Task Execution
 
@@ -298,7 +298,7 @@ Harbinger facilitates the execution of C2 jobs and playbooks. Playbooks are sequ
 ### Job Templates
 
 Job templates define the structure and arguments for various C2 commands. These templates are categorized by C2 type (e.g., `c2`, `proxy`) and can be retrieved via the FastAPI endpoint `/templates/{c2_type}/`.
-Sources: [harbinger/src/harbinger/job_templates/router.py:65-72]()
+Sources: [harbinger/src/harbinger/job_templates/router.py:65-72](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/router.py#L65-L72)
 
 ```python
 # harbinger/src/harbinger/job_templates/router.py
@@ -317,12 +317,12 @@ async def job_templates(
     if c2_type == schemas.C2Type.proxy:
         return dict(templates=[key for key in PROXY_JOB_BASE_MAP.keys()])
 ```
-Sources: [harbinger/src/harbinger/job_templates/router.py:65-72]()
+Sources: [harbinger/src/harbinger/job_templates/router.py:65-72](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/router.py#L65-L72)
 
 ### C2 Job Building
 
 Go-based C2 connectors, like the Apollo Mythic connector, are responsible for translating generic Harbinger job arguments into specific commands and arguments for their respective C2 frameworks. For example, the `BuildApolloTask` function maps Harbinger arguments to Apollo-specific task parameters for commands like `ps`, `ls`, `download`, `upload`, `runassembly`, and `runbof`.
-Sources: [go/cmd/mythic_go/apollo.go:30-36](), [go/cmd/mythic_go/apollo.go:42-106]()
+Sources: [go/cmd/mythic_go/apollo.go:30-36](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/apollo.go#L30-L36), [go/cmd/mythic_go/apollo.go:42-106](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/apollo.go#L42-L106)
 
 ```go
 // go/cmd/mythic_go/apollo.go
@@ -384,7 +384,7 @@ func BuildApolloTask(job base_worker.RunJob, file_ids []base_worker.InputFile) (
 	case "runbof":
 		if len(file_ids) == 
 ```
-Sources: [go/cmd/mythic_go/apollo.go:42-106]()
+Sources: [go/cmd/mythic_go/apollo.go:42-106](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/apollo.go#L42-L106)
 
 ## File Management and Analysis
 
@@ -393,18 +393,18 @@ Harbinger provides robust capabilities for managing and analyzing files collecte
 ### File Operations
 
 Files are uploaded to and downloaded from an S3-compatible storage backend. The gRPC server handles the streaming of file data during `UploadFile` (client streaming) and `DownloadFile` (server streaming) operations.
-Sources: [harbinger/src/harbinger/rpc/server.py:100](), [harbinger/src/harbinger/connectors/base.py:76](), [go/proto/v1/messages_grpc.pb.go:43-44]()
+Sources: [harbinger/src/harbinger/rpc/server.py:100](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/rpc/server.py#L100), [harbinger/src/harbinger/connectors/base.py:76](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/connectors/base.py#L76), [go/proto/v1/messages_grpc.pb.go:43-44](https://github.com/mandiant/harbinger/blob/main/go/proto/v1/messages_grpc.pb.go#L43-L44)
 
 The `FileUploader` and `download_file` utilities interact with the file storage.
-Sources: [harbinger/src/harbinger/rpc/server.py:38](), [harbinger/src/harbinger/worker/activities.py:46]()
+Sources: [harbinger/src/harbinger/rpc/server.py:38](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/rpc/server.py#L38), [harbinger/src/harbinger/worker/activities.py:46](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py#L46)
 
 ### File Parsing
 
 After files are uploaded, Temporal activities can trigger parsing workflows (`ParseFile`) to extract and process their content. Harbinger uses a system of `OutputParser` and `BaseFileParser` classes to handle different data types and formats.
-Sources: [harbinger/src/harbinger/worker/output.py:41-43](), [harbinger/src/harbinger/worker/files/parsers.py:34-40](), [harbinger/src/harbinger/database/router.py:32]()
+Sources: [harbinger/src/harbinger/worker/output.py:41-43](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/output.py#L41-L43), [harbinger/src/harbinger/worker/files/parsers.py:34-40](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/files/parsers.py#L34-L40), [harbinger/src/harbinger/database/router.py:32](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py#L32)
 
 The `OutputParser` abstract base class defines the interface for matching and parsing text output, while `BaseFileParser` handles the processing of file content.
-Sources: [harbinger/src/harbinger/worker/output.py:41-55](), [harbinger/src/harbinger/worker/files/parsers.py:34-40]()
+Sources: [harbinger/src/harbinger/worker/output.py:41-55](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/output.py#L41-L55), [harbinger/src/harbinger/worker/files/parsers.py:34-40](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/files/parsers.py#L34-L40)
 
 ```python
 # harbinger/src/harbinger/worker/output.py
@@ -429,10 +429,10 @@ class OutputParser(abc.ABC):
     ) -> None:
         raise NotImplementedError("This should be implemented")
 ```
-Sources: [harbinger/src/harbinger/worker/output.py:41-55]()
+Sources: [harbinger/src/harbinger/worker/output.py:41-55](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/output.py#L41-L55)
 
 Specialized parsers, such as those for Certipy JSON output, inherit from `BaseFileParser` and implement their specific parsing logic to extract structured data.
-Sources: [harbinger/src/harbinger/worker/files/parsers.py:27-28]()
+Sources: [harbinger/src/harbinger/worker/files/parsers.py:27-28](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/files/parsers.py#L27-L28)
 
 ## Conclusion
 

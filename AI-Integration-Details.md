@@ -6,13 +6,13 @@
 <details>
 <summary>Relevant source files</summary>
 
-- [harbinger/src/harbinger/worker/genai/prompts.py](harbinger/src/harbinger/worker/genai/prompts.py)
-- [harbinger/src/harbinger/worker/genai/tools.py](harbinger/src/harbinger/worker/genai/tools.py)
-- [harbinger/src/harbinger/worker/workflows.py](harbinger/src/harbinger/worker/workflows.py)
-- [ansible/roles/harbinger/defaults/main.yaml](ansible/roles/harbinger/defaults/main.yaml)
-- [harbinger/src/harbinger/job_templates/router.py](harbinger/src/harbinger/job_templates/router.py)
-- [harbinger/src/harbinger/database/schemas.py](harbinger/src/harbinger/database/schemas.py)
-- [harbinger/src/harbinger/worker/activities.py](harbinger/src/harbinger/worker/activities.py)
+- [harbinger/src/harbinger/worker/genai/prompts.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/genai/prompts.py)
+- [harbinger/src/harbinger/worker/genai/tools.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/genai/tools.py)
+- [harbinger/src/harbinger/worker/workflows.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/workflows.py)
+- [ansible/roles/harbinger/defaults/main.yaml](https://github.com/mandiant/harbinger/blob/main/ansible/roles/harbinger/defaults/main.yaml)
+- [harbinger/src/harbinger/job_templates/router.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/router.py)
+- [harbinger/src/harbinger/database/schemas.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/schemas.py)
+- [harbinger/src/harbinger/worker/activities.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py)
 </details>
 
 # AI Integration Details
@@ -36,7 +36,7 @@ The FastAPI endpoint responsible for this functionality is located in `harbinger
     summary="Generate Playbook Template YAML from README",
     description="Accepts README markdown content and uses an AI model to 
 ```
-Sources: [harbinger/src/harbinger/job_templates/router.py:126-130]()
+Sources: [harbinger/src/harbinger/job_templates/router.py:126-130](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/router.py#L126-L130)
 
 The input and output schemas for this endpoint are defined in `harbinger/src/harbinger/database/schemas.py`.
 
@@ -51,7 +51,7 @@ class GeneratedYamlOutput(BaseModel):
     """Schema for returning the AI-generated YAML."""
     yaml: str = Field(..., description="The generated playbook template YAML string.")
 ```
-Sources: [harbinger/src/harbinger/database/schemas.py:96-99](), [harbinger/src/harbinger/database/schemas.py:102-104]()
+Sources: [harbinger/src/harbinger/database/schemas.py:96-99](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/schemas.py#L96-L99), [harbinger/src/harbinger/database/schemas.py:102-104](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/schemas.py#L102-L104)
 
 The process flow for AI-powered playbook generation is as follows:
 
@@ -84,7 +84,7 @@ Key AI-related workflows and the activities they leverage include:
 *   `PlaybookDetectionRisk`
 *   `PrivEscSuggestions`
 
-Sources: [harbinger/src/harbinger/database/router.py:27-36](), [harbinger/src/harbinger/worker/workflows.py:23-33]()
+Sources: [harbinger/src/harbinger/database/router.py:27-36](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py#L27-L36), [harbinger/src/harbinger/worker/workflows.py:23-33](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/workflows.py#L23-L33)
 
 The `harbinger/src/harbinger/worker/activities.py` file defines the actual activity functions that utilize AI prompts and tools. For example, `structlog` is used for logging AI-related operations.
 
@@ -93,7 +93,7 @@ The `harbinger/src/harbinger/worker/activities.py` file defines the actual activ
 from harbinger.worker.genai import prompts, tools
 import concurrent.futures
 ```
-Sources: [harbinger/src/harbinger/worker/activities.py:31-32]()
+Sources: [harbinger/src/harbinger/worker/activities.py:31-32](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py#L31-L32)
 
 A high-level view of how AI activities fit into the worker architecture:
 
@@ -122,7 +122,7 @@ You are an expert red team operator. Your task is to convert a README into a YAM
 ...
 """
 ```
-Sources: [harbinger/src/harbinger/worker/genai/prompts.py:17-21]()
+Sources: [harbinger/src/harbinger/worker/genai/prompts.py:17-21](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/genai/prompts.py#L17-L21)
 
 Another example is a prompt for summarizing C2 task output:
 
@@ -133,7 +133,7 @@ You are an expert red team operator. Your task is to summarize the following C2 
 ...
 """
 ```
-Sources: [harbinger/src/harbinger/worker/genai/prompts.py:36-39]()
+Sources: [harbinger/src/harbinger/worker/genai/prompts.py:36-39](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/genai/prompts.py#L36-L39)
 
 ### Tools
 
@@ -149,7 +149,7 @@ def get_tool_config() -> List[rg.Tool]:
             Get the JSON schema for a playbook template.
             ...
 ```
-Sources: [harbinger/src/harbinger/worker/genai/tools.py:20-22]()
+Sources: [harbinger/src/harbinger/worker/genai/tools.py:20-22](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/genai/tools.py#L20-L22)
 
 ## Data Models for AI Interactions
 
@@ -171,7 +171,7 @@ The `ansible/roles/harbinger/defaults/main.yaml` file defines default configurat
 harbinger_version: "0.1.0"
 harbinger_release_version: "0.1.0"
 ```
-Sources: [ansible/roles/harbinger/defaults/main.yaml:2-3]()
+Sources: [ansible/roles/harbinger/defaults/main.yaml:2-3](https://github.com/mandiant/harbinger/blob/main/ansible/roles/harbinger/defaults/main.yaml#L2-L3)
 
 Direct AI model specific configurations (e.g., API keys, model endpoints) are not present in the provided `defaults/main.yaml` file, suggesting they are managed elsewhere, possibly through environment variables or application settings.
 

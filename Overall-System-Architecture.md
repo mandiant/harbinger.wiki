@@ -8,17 +8,17 @@ Related topics: [Data Model and Flow](Data-Model-and-Flow), [Deployment and Conf
 <details>
 <summary>Relevant source files</summary>
 
-- [Taskfile.yml](Taskfile.yml)
-- [ansible/roles/harbinger/tasks/main.yaml](ansible/roles/harbinger/tasks/main.yaml)
-- [harbinger/src/harbinger/proto/v1/messages_pb2.py](harbinger/src/harbinger/proto/v1/messages_pb2.py)
-- [go/proto/v1/messages_grpc.pb.go](go/proto/v1/messages_grpc.pb.go)
-- [harbinger/src/harbinger/database/router.py](harbinger/src/harbinger/database/router.py)
-- [harbinger/src/harbinger/job_templates/router.py](harbinger/src/harbinger/job_templates/router.py)
-- [harbinger/src/harbinger/connectors/base.py](harbinger/src/harbinger/connectors/base.py)
-- [go/cmd/mythic_go/main.go](go/cmd/mythic_go/main.go)
-- [harbinger/src/harbinger/worker/activities.py](harbinger/src/harbinger/worker/activities.py)
-- [harbinger/src/harbinger/job_templates/schemas.py](harbinger/src/harbinger/job_templates/schemas.py)
-- [go/pkg/base_worker/structs.go](go/pkg/base_worker/structs.go)
+- [Taskfile.yml](https://github.com/mandiant/harbinger/blob/main/Taskfile.yml)
+- [ansible/roles/harbinger/tasks/main.yaml](https://github.com/mandiant/harbinger/blob/main/ansible/roles/harbinger/tasks/main.yaml)
+- [harbinger/src/harbinger/proto/v1/messages_pb2.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/proto/v1/messages_pb2.py)
+- [go/proto/v1/messages_grpc.pb.go](https://github.com/mandiant/harbinger/blob/main/go/proto/v1/messages_grpc.pb.go)
+- [harbinger/src/harbinger/database/router.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py)
+- [harbinger/src/harbinger/job_templates/router.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/router.py)
+- [harbinger/src/harbinger/connectors/base.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/connectors/base.py)
+- [go/cmd/mythic_go/main.go](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/main.go)
+- [harbinger/src/harbinger/worker/activities.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py)
+- [harbinger/src/harbinger/job_templates/schemas.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/schemas.py)
+- [go/pkg/base_worker/structs.go](https://github.com/mandiant/harbinger/blob/main/go/pkg/base_worker/structs.go)
 </details>
 
 # Overall System Architecture
@@ -34,7 +34,7 @@ The Harbinger system is composed of several key components that interact to prov
 ### API Server
 
 The API server, built with FastAPI, serves as the primary interface for users and the frontend application. It exposes RESTful endpoints for managing various entities within the system, including playbooks, C2 implants, tasks, and file operations. It relies on dependency injection for database sessions and user authentication.
-Sources: [harbinger/src/harbinger/database/router.py:32-34](), [harbinger/src/harbinger/job_templates/router.py:27-29]()
+Sources: [harbinger/src/harbinger/database/router.py:32-34](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py#L32-L34), [harbinger/src/harbinger/job_templates/router.py:27-29](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/router.py#L27-L29)
 
 Key API endpoints include:
 
@@ -44,7 +44,7 @@ Key API endpoints include:
 | `/playbooks/filters` | `GET`       | Retrieves filters for playbook templates.        | `proxy_jobs`, `crud`                     |
 | `/{c2_type}/`        | `GET`       | Lists job templates for a specific C2 type.      | `proxy_jobs`, `crud`                     |
 | `/playbooks/{uuid}/schema` | `GET` | Retrieves schema for a specific playbook.        | `proxy_jobs`, `crud`                     |
-Sources: [harbinger/src/harbinger/job_templates/router.py:35-71]()
+Sources: [harbinger/src/harbinger/job_templates/router.py:35-71](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/router.py#L35-L71)
 
 ```python
 # harbinger/src/harbinger/job_templates/router.py
@@ -60,12 +60,12 @@ async def playbook_templates(
 ):
     return await crud.get_chain_templates_paged(db, filters)
 ```
-Sources: [harbinger/src/harbinger/job_templates/router.py:35-46]()
+Sources: [harbinger/src/harbinger/job_templates/router.py:35-46](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/router.py#L35-L46)
 
 ### Temporal Worker
 
 The Temporal worker is responsible for orchestrating long-running and complex operations, such as executing multi-step playbooks, parsing large files, and creating summaries. It runs workflows and activities, ensuring the reliable execution of tasks even in the face of failures.
-Sources: [harbinger/src/harbinger/database/router.py:29-30](), [harbinger/src/harbinger/worker/activities.py:36]()
+Sources: [harbinger/src/harbinger/database/router.py:29-30](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py#L29-L30), [harbinger/src/harbinger/worker/activities.py:36](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py#L36)
 
 Common workflows initiated by the API server include:
 
@@ -81,7 +81,7 @@ Common workflows initiated by the API server include:
 *   `CreateChecklist`
 *   `PlaybookDetectionRisk`
 *   `PrivEscSuggestions`
-Sources: [harbinger/src/harbinger/database/router.py:29-41]()
+Sources: [harbinger/src/harbinger/database/router.py:29-41](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py#L29-L41)
 
 ```python
 # harbinger/src/harbinger/worker/activities.py
@@ -93,7 +93,7 @@ async def get_playbook(playbook_id: str) -> None | schemas.ProxyChain:
         result = schemas.ProxyChain.model_validate(playbook)
     return result
 ```
-Sources: [harbinger/src/harbinger/worker/activities.py:65-71]()
+Sources: [harbinger/src/harbinger/worker/activities.py:65-71](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py#L65-L71)
 
 ### Connectors
 
@@ -101,10 +101,10 @@ Connectors are external services, typically written in Go, that bridge Harbinger
 *   Receiving tasks from Harbinger.
 *   Translating Harbinger tasks into C2-specific commands.
 *   Sending C2 command output, implant details, and proxy information back to Harbinger.
-Sources: [harbinger/src/harbinger/connectors/base.py:53-54](), [go/cmd/mythic_go/main.go:120-121]()
+Sources: [harbinger/src/harbinger/connectors/base.py:53-54](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/connectors/base.py#L53-L54), [go/cmd/mythic_go/main.go:120-121](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/main.go#L120-L121)
 
 The `MythicBridge` in the `go/cmd/mythic_go` module is an example of a connector. It reads tasks, callbacks, and proxies from Mythic's channels and sends them to the Harbinger backend via gRPC calls like `SaveImplant`, `SaveTaskOutput`, and `SaveProxy`.
-Sources: [go/cmd/mythic_go/main.go:120-165](), [go/cmd/mythic_go/main.go:167-183](), [go/cmd/mythic_go/main.go:185-197]()
+Sources: [go/cmd/mythic_go/main.go:120-165](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/main.go#L120-L165), [go/cmd/mythic_go/main.go:167-183](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/main.go#L167-L183), [go/cmd/mythic_go/main.go:185-197](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/main.go#L185-L197)
 
 ```go
 // go/cmd/mythic_go/main.go
@@ -135,7 +135,7 @@ func (m *MythicBridge) read_callbacks(ctx context.Context) {
 	}
 }
 ```
-Sources: [go/cmd/mythic_go/main.go:167-197]()
+Sources: [go/cmd/mythic_go/main.go:167-197](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/main.go#L167-L197)
 
 ### Databases
 
@@ -144,12 +144,12 @@ Harbinger utilizes multiple database technologies for different data storage nee
 *   **PostgreSQL:** The primary relational database for structured data, managed via SQLAlchemy. It stores core entities like C2 implants, tasks, playbooks, users, and various metadata.
 *   **Neo4j:** A graph database used for storing and querying relationships between entities, such as proxy chains and network graphs.
 *   **Redis:** Employed for caching, session management (via `fastapi_users`), and potentially as a message broker or for temporary data storage.
-Sources: [harbinger/src/harbinger/database/router.py:27](), [harbinger/src/harbinger/connectors/base.py:46](), [harbinger/src/harbinger/worker/activities.py:35]()
+Sources: [harbinger/src/harbinger/database/router.py:27](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py#L27), [harbinger/src/harbinger/connectors/base.py:46](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/connectors/base.py#L46), [harbinger/src/harbinger/worker/activities.py:35](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py#L35)
 
 ### Frontend
 
 The frontend application, built with Quasar, provides the user interface for interacting with the Harbinger backend. It consumes the RESTful APIs exposed by the API server.
-Sources: [Taskfile.yml:16-18]()
+Sources: [Taskfile.yml:16-18](https://github.com/mandiant/harbinger/blob/main/Taskfile.yml#L16-L18)
 
 ## Communication Layer (gRPC & Protobuf)
 
@@ -158,7 +158,7 @@ Inter-service communication within Harbinger, particularly between the Python ba
 ### Protobuf Messages and Services
 
 The core data structures and RPC methods are defined in `v1/messages.proto`. This single source of truth is used to generate client and server stubs for both Python and Go.
-Sources: [harbinger/src/harbinger/proto/v1/messages_pb2.py:27-28](), [go/proto/v1/messages_grpc.pb.go:16-17]()
+Sources: [harbinger/src/harbinger/proto/v1/messages_pb2.py:27-28](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/proto/v1/messages_pb2.py#L27-L28), [go/proto/v1/messages_grpc.pb.go:16-17](https://github.com/mandiant/harbinger/blob/main/go/proto/v1/messages_grpc.pb.go#L16-L17)
 
 Key message types include:
 
@@ -168,7 +168,7 @@ Key message types include:
 *   `TaskRequest`: Information about a C2 task.
 *   `TaskOutputRequest`: Output from a C2 task, including processes and file lists.
 *   `SettingsRequest`: Request for C2 server settings.
-Sources: [harbinger/src/harbinger/proto/v1/messages_pb2.py:44-2266]()
+Sources: [harbinger/src/harbinger/proto/v1/messages_pb2.py:44-2266](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/proto/v1/messages_pb2.py#L44-L2266)
 
 The `Harbinger` gRPC service defines the RPC methods that components can call:
 
@@ -186,12 +186,12 @@ The `Harbinger` gRPC service defines the RPC methods that components can call:
 | `UploadFile`      | `UploadFileRequest`     | `UploadFileResponse`    | Streams file data to the server.               |
 | `DownloadFile`    | `DownloadFileRequest`   | `DownloadFileResponse`  | Streams file data from the server.             |
 | `SetC2ServerStatus` | `C2ServerStatusRequest` | `C2ServerStatusResponse` | Sets the status of a C2 server.              |
-Sources: [go/proto/v1/messages_grpc.pb.go:27-40](), [go/proto/v1/messages_grpc.pb.go:44-55]()
+Sources: [go/proto/v1/messages_grpc.pb.go:27-40](https://github.com/mandiant/harbinger/blob/main/go/proto/v1/messages_grpc.pb.go#L27-L40), [go/proto/v1/messages_grpc.pb.go:44-55](https://github.com/mandiant/harbinger/blob/main/go/proto/v1/messages_grpc.pb.go#L44-L55)
 
 ### gRPC Communication Flow
 
 The Python backend uses `harbinger.proto.v1.messages_pb2_grpc.HarbingerStub` to make gRPC calls, while Go connectors use `messagesv1.HarbingerClient`. This ensures type-safe and efficient communication.
-Sources: [harbinger/src/harbinger/connectors/base.py:53-54](), [go/proto/v1/messages_grpc.pb.go:42]()
+Sources: [harbinger/src/harbinger/connectors/base.py:53-54](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/connectors/base.py#L53-L54), [go/proto/v1/messages_grpc.pb.go:42](https://github.com/mandiant/harbinger/blob/main/go/proto/v1/messages_grpc.pb.go#L42)
 
 Here is a sequence diagram illustrating a typical gRPC interaction for saving task output:
 
@@ -211,7 +211,7 @@ sequenceDiagram
     HarbingerAPI-->>Connector: TaskOutputResponse
     deactivate HarbingerAPI
 ```
-Sources: [go/cmd/mythic_go/main.go:120-165](), [harbinger/src/harbinger/connectors/base.py:53-54]()
+Sources: [go/cmd/mythic_go/main.go:120-165](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/main.go#L120-L165), [harbinger/src/harbinger/connectors/base.py:53-54](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/connectors/base.py#L53-L54)
 
 ## Job and Playbook Execution Flow
 
@@ -234,7 +234,7 @@ graph TD
     Database --> API: Data for UI
     API --> User: Status Updates
 ```
-Sources: [harbinger/src/harbinger/database/router.py:29-41](), [harbinger/src/harbinger/worker/activities.py:36](), [harbinger/src/harbinger/connectors/base.py:53-54](), [go/cmd/mythic_go/main.go:120-197](), [harbinger/src/harbinger/worker/output.py:46-47]()
+Sources: [harbinger/src/harbinger/database/router.py:29-41](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/router.py#L29-L41), [harbinger/src/harbinger/worker/activities.py:36](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py#L36), [harbinger/src/harbinger/connectors/base.py:53-54](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/connectors/base.py#L53-L54), [go/cmd/mythic_go/main.go:120-197](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/main.go#L120-L197), [harbinger/src/harbinger/worker/output.py:46-47](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/output.py#L46-L47)
 
 1.  **Initiation:** A user or automated process initiates a job or playbook via the FastAPI.
 2.  **Workflow Trigger:** The API server triggers a Temporal Workflow (e.g., `RunPlaybook` or `RunC2Job`).
@@ -244,7 +244,7 @@ Sources: [harbinger/src/harbinger/database/router.py:29-41](), [harbinger/src/ha
 6.  **Output & Status Return:** The implant's output and any status updates (e.g., new implants, proxy status) are sent back through the C2 framework to the Go connector.
 7.  **Data Ingestion:** The Go connector sends this information back to the Harbinger gRPC server using methods like `SaveTaskOutput` or `SaveImplant`.
 8.  **Output Parsing:** The Python backend includes `OutputParser` classes that analyze the received C2 output (e.g., `LsOutputParser`, `KerberosOutputParser`) to extract structured data and enrich the database.
-Sources: [harbinger/src/harbinger/worker/output.py:46-47](), [harbinger/src/harbinger/worker/activities.py:36]()
+Sources: [harbinger/src/harbinger/worker/output.py:46-47](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/output.py#L46-L47), [harbinger/src/harbinger/worker/activities.py:36](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/activities.py#L36)
 9.  **Database Storage:** The parsed data is then stored in the PostgreSQL and/or Neo4j databases.
 
 ## Data Models and Schemas
@@ -254,7 +254,7 @@ Harbinger uses Pydantic models for Python-side data validation and serialization
 ### Pydantic Schemas
 
 Pydantic models define the structure of data throughout the Python application, including API request/response bodies and database models.
-Sources: [harbinger/src/harbinger/database/schemas.py:102-103](), [harbinger/src/harbinger/job_templates/schemas.py:31-32]()
+Sources: [harbinger/src/harbinger/database/schemas.py:102-103](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/schemas.py#L102-L103), [harbinger/src/harbinger/job_templates/schemas.py:31-32](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/schemas.py#L31-L32)
 
 Example `Arguments` schema used for job templates:
 
@@ -290,7 +290,7 @@ class Arguments(BaseModel):
     task_id: str = ""
     url: str = ""
 ```
-Sources: [harbinger/src/harbinger/job_templates/schemas.py:31-59]()
+Sources: [harbinger/src/harbinger/job_templates/schemas.py:31-59](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/job_templates/schemas.py#L31-L59)
 
 Other significant Pydantic schemas include:
 
@@ -302,12 +302,12 @@ Other significant Pydantic schemas include:
 | `File`             | Represents a file managed by Harbinger.           |
 | `PlaybookTemplateView` | A view for playbook templates.                 |
 | `HarbingerYaml`    | Schema for parsing Harbinger YAML configuration.  |
-Sources: [harbinger/src/harbinger/database/schemas.py:157-190]()
+Sources: [harbinger/src/harbinger/database/schemas.py:157-190](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/database/schemas.py#L157-L190)
 
 ### Go Structs
 
 Go connectors use specific structs to represent data before marshaling them into Protobuf messages for communication with the Harbinger backend.
-Sources: [go/pkg/base_worker/structs.go:20-21]()
+Sources: [go/pkg/base_worker/structs.go:20-21](https://github.com/mandiant/harbinger/blob/main/go/pkg/base_worker/structs.go#L20-L21)
 
 Example `FileResponse` struct:
 
@@ -327,7 +327,7 @@ type FileResponse struct {
 	Files        []FileEntry `json:"files"`
 }
 ```
-Sources: [go/pkg/base_worker/structs.go:34-45]()
+Sources: [go/pkg/base_worker/structs.go:34-45](https://github.com/mandiant/harbinger/blob/main/go/pkg/base_worker/structs.go#L34-L45)
 
 ## Deployment and Build Process
 
@@ -336,7 +336,7 @@ The project uses `Taskfile.yml` for common development and build tasks and Ansib
 ### Taskfile Commands
 
 `Taskfile.yml` defines commands for running various components locally and generating Protobuf code.
-Sources: [Taskfile.yml:1-35]()
+Sources: [Taskfile.yml:1-35](https://github.com/mandiant/harbinger/blob/main/Taskfile.yml#L1-L35)
 
 ```yaml
 # Taskfile.yml
@@ -360,12 +360,12 @@ tasks:
       - sed -i 's/^from v1 import/from . import/' harbinger/src/harbinger/proto/v1/*_grpc.py
       - protoc --proto_path=proto --go_out=go/proto --go_opt=paths=source_relative --go-grpc_out=go/proto --go-grpc_opt=paths=source_relative proto/v1/messages.proto
 ```
-Sources: [Taskfile.yml:13-25](), [Taskfile.yml:36-40]()
+Sources: [Taskfile.yml:13-25](https://github.com/mandiant/harbinger/blob/main/Taskfile.yml#L13-L25), [Taskfile.yml:36-40](https://github.com/mandiant/harbinger/blob/main/Taskfile.yml#L36-L40)
 
 ### Docker Container Builds
 
 Ansible roles automate the building of Docker images for different Harbinger components.
-Sources: [ansible/roles/harbinger/tasks/main.yaml:57-81]()
+Sources: [ansible/roles/harbinger/tasks/main.yaml:57-81](https://github.com/mandiant/harbinger/blob/main/ansible/roles/harbinger/tasks/main.yaml#L57-L81)
 
 ```yaml
 # ansible/roles/harbinger/tasks/main.yaml
@@ -399,7 +399,7 @@ Sources: [ansible/roles/harbinger/tasks/main.yaml:57-81]()
       path: /opt/harbinger_build/go/
       args: "{{ harbinger_docker_build_args }}"
 ```
-Sources: [ansible/roles/harbinger/tasks/main.yaml:57-81]()
+Sources: [ansible/roles/harbinger/tasks/main.yaml:57-81](https://github.com/mandiant/harbinger/blob/main/ansible/roles/harbinger/tasks/main.yaml#L57-L81)
 
 This build process creates distinct images for the proxy, the main Harbinger backend, and the Mythic connector, reflecting the modular nature of the system.
 

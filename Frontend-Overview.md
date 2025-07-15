@@ -8,11 +8,11 @@ Related topics: [Overall System Architecture](Overall-System-Architecture)
 <details>
 <summary>Relevant source files</summary>
 
-- [harbinger/interface/src/layouts/MainLayout.vue](harbinger/interface/src/layouts/MainLayout.vue)
-- [harbinger/interface/src/pages/IndexPage.vue](harbinger/interface/src/pages/IndexPage.vue)
-- [harbinger/interface/src/router/routes.ts](harbinger/interface/src/router/routes.ts)
-- [harbinger/interface/src/models.ts](harbinger/interface/src/models.ts)
-- [harbinger/interface/src/boot/axios.ts](harbinger/interface/src/boot/axios.ts)
+- [harbinger/interface/src/layouts/MainLayout.vue](https://github.com/mandiant/harbinger/blob/main/harbinger/interface/src/layouts/MainLayout.vue)
+- [harbinger/interface/src/pages/IndexPage.vue](https://github.com/mandiant/harbinger/blob/main/harbinger/interface/src/pages/IndexPage.vue)
+- [harbinger/interface/src/router/routes.ts](https://github.com/mandiant/harbinger/blob/main/harbinger/interface/src/router/routes.ts)
+- [harbinger/interface/src/models.ts](https://github.com/mandiant/harbinger/blob/main/harbinger/interface/src/models.ts)
+- [harbinger/interface/src/boot/axios.ts](https://github.com/mandiant/harbinger/blob/main/harbinger/interface/src/boot/axios.ts)
 </details>
 
 # Frontend Overview
@@ -88,7 +88,7 @@ The main layout of the application is defined in `harbinger/interface/src/layout
   </q-layout>
 </template>
 ```
-Sources: [harbinger/interface/src/layouts/MainLayout.vue:1-50]()
+Sources: [harbinger/interface/src/layouts/MainLayout.vue:1-50](https://github.com/mandiant/harbinger/blob/main/harbinger/interface/src/layouts/MainLayout.vue#L1-L50)
 
 The layout includes a toggleable left drawer for navigation, a header with the application title, and a `router-view` component that displays the content of the current page based on the URL.
 
@@ -114,7 +114,7 @@ const routes: RouteRecordRaw[] = [
 
 export default routes;
 ```
-Sources: [harbinger/interface/src/router/routes.ts:1-15]()
+Sources: [harbinger/interface/src/router/routes.ts:1-15](https://github.com/mandiant/harbinger/blob/main/harbinger/interface/src/router/routes.ts#L1-L15)
 
 The main route `/` loads the `MainLayout` and renders the `IndexPage` as its child component. A catch-all route is also defined to handle 404 errors.
 
@@ -135,7 +135,7 @@ The main landing page of the application is `harbinger/interface/src/pages/Index
   </q-page>
 </template>
 ```
-Sources: [harbinger/interface/src/pages/IndexPage.vue:1-11]()
+Sources: [harbinger/interface/src/pages/IndexPage.vue:1-11](https://github.com/mandiant/harbinger/blob/main/harbinger/interface/src/pages/IndexPage.vue#L1-L11)
 
 This page currently displays an `ExampleComponent` with some sample data, which would be replaced by actual dashboard components in a full implementation.
 
@@ -155,7 +155,7 @@ export interface Meta {
   totalCount: number;
 }
 ```
-Sources: [harbinger/interface/src/models.ts:1-8]()
+Sources: [harbinger/interface/src/models.ts:1-8](https://github.com/mandiant/harbinger/blob/main/harbinger/interface/src/models.ts#L1-L8)
 
 These models provide clear data structures for components and services, improving developer experience and reducing runtime errors.
 
@@ -184,7 +184,7 @@ export default boot(({ app }) => {
 
 export { api };
 ```
-Sources: [harbinger/interface/src/boot/axios.ts:1-20]()
+Sources: [harbinger/interface/src/boot/axios.ts:1-20](https://github.com/mandiant/harbinger/blob/main/harbinger/interface/src/boot/axios.ts#L1-L20)
 
 This boot file creates an Axios instance and makes it available globally within the Vue application as `$axios` and `$api`. The `$api` instance is pre-configured with a base URL for the backend API, simplifying API calls from within components.
 

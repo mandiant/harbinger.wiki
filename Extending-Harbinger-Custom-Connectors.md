@@ -8,11 +8,11 @@ Related topics: [Overall System Architecture](Overall-System-Architecture)
 <details>
 <summary>Relevant source files</summary>
 
-- [go/cmd/mythic_go/main.go](go/cmd/mythic_go/main.go)
-- [go/pkg/base_worker/structs.go](go/pkg/base_worker/structs.go)
-- [go/cmd/mythic_go/apollo.go](go/cmd/mythic_go/apollo.go)
-- [go/proto/v1/messages_grpc.pb.go](go/proto/v1/messages_grpc.pb.go)
-- [harbinger/src/harbinger/connectors/base.py](harbinger/src/harbinger/connectors/base.py)
+- [go/cmd/mythic_go/main.go](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/main.go)
+- [go/pkg/base_worker/structs.go](https://github.com/mandiant/harbinger/blob/main/go/pkg/base_worker/structs.go)
+- [go/cmd/mythic_go/apollo.go](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/apollo.go)
+- [go/proto/v1/messages_grpc.pb.go](https://github.com/mandiant/harbinger/blob/main/go/proto/v1/messages_grpc.pb.go)
+- [harbinger/src/harbinger/connectors/base.py](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/connectors/base.py)
 </details>
 
 # Extending Harbinger: Custom Connectors
@@ -116,7 +116,7 @@ func (m *MythicBridge) read_callbacks(ctx context.Context) {
 	}
 }
 ```
-Sources: [go/cmd/mythic_go/main.go:167-197]()
+Sources: [go/cmd/mythic_go/main.go:167-197](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/main.go#L167-L197)
 
 Your custom connector will need to implement similar logic to fetch data from your target C2 framework and convert it to the appropriate Harbinger Protobuf message.
 
@@ -157,7 +157,7 @@ func BuildApolloTask(job base_worker.RunJob, file_ids []base_worker.InputFile) (
 	return []base_worker.Task{{Command: command, Arguments: arguments}}, nil
 }
 ```
-Sources: [go/cmd/mythic_go/apollo.go:42-106]()
+Sources: [go/cmd/mythic_go/apollo.go:42-106](https://github.com/mandiant/harbinger/blob/main/go/cmd/mythic_go/apollo.go#L42-L106)
 
 Your connector may need a similar function to build tasks for your target C2 framework, which can then be sent to the C2 server for execution.
 
@@ -175,7 +175,7 @@ type HarbingerClient interface {
 	// ... other methods
 }
 ```
-Sources: [go/proto/v1/messages_grpc.pb.go:56-72]()
+Sources: [go/proto/v1/messages_grpc.pb.go:56-72](https://github.com/mandiant/harbinger/blob/main/go/proto/v1/messages_grpc.pb.go#L56-L72)
 
 Your connector will use the `HarbingerClient` to call these methods on the Harbinger server, sending the translated data from your C2 framework.
 
@@ -192,7 +192,7 @@ class Connector:
     
     # ... methods for interacting with the gRPC service
 ```
-Sources: [harbinger/src/harbinger/connectors/base.py:32-54]()
+Sources: [harbinger/src/harbinger/connectors/base.py:32-54](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/connectors/base.py#L32-L54)
 
 This class is used by the Harbinger backend to send tasks to connectors and receive data from them.
 
