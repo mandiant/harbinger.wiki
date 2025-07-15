@@ -121,63 +121,6 @@ type FileResponse struct {
 ```
 Sources: [go/pkg/base_worker/structs.go:21-41](https://github.com/mandiant/harbinger/blob/main/go/pkg/base_worker/structs.go#L21-L41)
 
-### Key Data Entities
-
-The following table summarizes some of the key data entities and their primary fields across the different data model definitions.
-
-| Entity       | Description                                        | Key Fields (Protobuf/Go)                                                                                                                                                                                                                                                               | Key Fields (Python Schema)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ... [truncated]
-
-**Issue:** The game crashes during loading screens or gameplay.
-**Potential Fixes:**
-- Update your graphics drivers to the latest version.
-- Ensure your computer meets the minimum system requirements for the game.
-- Try running the game in compatibility mode for an older version of Windows.
-- Disable any background applications or overlays that might interfere with the game.
-- If the issue persists, consider verifying the integrity of your game files.
-
-**Issue:** The game experiences low frame rates or stuttering.
-**Potential Fixes:**
-- Lower the game's graphics settings (resolution, texture quality, shadows, etc.).
-- Disable V-Sync or try different V-Sync settings in the game or graphics control panel.
-- Close unnecessary background applications to free up system resources.
-- Ensure your graphics card drivers are up to date.
-- Check for overheating issues with your CPU or GPU.
-- If the issue persists, consider verifying the integrity of your game files.
-
-**Issue:** The game fails to launch or displays an error message.
-**Potential Fixes:**
-- Run the game as an administrator.
-- Temporarily disable your antivirus or firewall to see if it's interfering.
-- Ensure all necessary redistributables (e.g., Visual C++ Redistributable, DirectX) are installed.
-- Check the game's official forums or support page for known issues and solutions.
-- If the issue persists, consider verifying the integrity of your game files.
-
-**Issue:** In-game audio is missing or distorted.
-**Potential Fixes:**
-- Check your in-game audio settings and ensure volumes are not muted.
-- Verify your sound drivers are up to date.
-- Check your default audio output device in Windows settings.
-- Try running the game in windowed mode to see if it resolves audio issues.
-- If the issue persists, consider verifying the integrity of your game files.
-
-**Issue:** Controller input is not recognized or functions incorrectly.
-**Potential Fixes:**
-- Ensure your controller is properly connected and recognized by Windows.
-- Check in-game controller settings and rebind controls if necessary.
-- Disable any third-party controller software that might conflict.
-- Try a different USB port for your controller.
-- If the issue persists, consider verifying the integrity of your game files.
-
-**Issue:** Online multiplayer connectivity issues.
-**Potential Fixes:**
-- Ensure your internet connection is stable.
-- Restart your router and modem.
-- Check if the game's servers are online.
-- Configure your firewall to allow the game's executable.
-- Try port forwarding if recommended by the game's support.
-- If the issue persists, consider verifying the integrity of your game files.
-```
-
 ## Data Flow
 
 The data flow in Harbinger is primarily driven by gRPC communication between the Go worker and the Python backend, complemented by FastAPI for client-facing interactions.
