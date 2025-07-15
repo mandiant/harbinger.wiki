@@ -1,4 +1,3 @@
-
 ## File and Output Parsing
 
 ### Related Pages
@@ -69,8 +68,8 @@ A conceptual class diagram for `OutputParser`:
 classDiagram
     direction TD
     abc.ABC <|-- OutputParser
-    OutputParser : +needle: list<str>
-    OutputParser : +labels: list<str>
+    OutputParser : +needle: list~str~
+    OutputParser : +labels: list~str~
     OutputParser : +__init__(db: AsyncSession)
     OutputParser : +match(text: str): bool
     OutputParser : +parse(text: str, c2_implant_id: str | UUID4 | None, c2_output_id: str | UUID4 | None, file_id: str | UUID4 | None): None
@@ -125,8 +124,8 @@ A conceptual class diagram for `BaseFileParser`:
 classDiagram
     direction TD
     ABC <|-- BaseFileParser
-    BaseFileParser : +parse(db, graph_db, tmpdirname, tmpfilename, file): list<schemas.File>
-    BaseFileParser : +base_parse(db, graph_db, file): list<schemas.File>
+    BaseFileParser : +parse(db, graph_db, tmpdirname, tmpfilename, file): list~schemas.File~
+    BaseFileParser : +base_parse(db, graph_db, file): list~schemas.File~
 ```
 Sources: [harbinger/src/harbinger/worker/files/parsers.py:26-44](https://github.com/mandiant/harbinger/blob/main/harbinger/src/harbinger/worker/files/parsers.py#L26-L44)
 
